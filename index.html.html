@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freshly Baked Cookies</title>
+  <link rel="stylesheet" href="l256025.css">
+</head>
+<body>
+  <header>
+    <h1>Freshly Baked Cookies</h1>
+    <nav>
+      <ul role="menubar">
+        <li role="menuitem"><a href="#features">Flavors</a></li>
+        <li role="menuitem"><a href="#order">Order Now</a></li>
+        <li role="menuitem"><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section id="hero" aria-label="Bakery introduction">
+      <h2>Delight in Every Bite!</h2>
+      <p>Enjoy gourmet, freshly baked cookies delivered to your door daily.</p>
+    </section>
+    <section id="features" aria-label="Cookie features">
+      <h2>Our Cookies</h2>
+      <div class="features-grid">
+        <article>
+          <h3>All-Natural Ingredients</h3>
+          <p>Only the best flour, butter, and chocolate—no preservatives.</p>
+        </article>
+        <article>
+          <h3>Made Fresh Daily</h3>
+          <p>Baked on demand so you get warm, delicious cookies every time.</p>
+        </article>
+        <article>
+          <h3>Flavor Variety</h3>
+          <p>Classic chocolate chip, double fudge, oatmeal raisin, and more!</p>
+        </article>
+      </div>
+    </section>
+    <section id="order" aria-label="Order Form">
+      <h2>Order Now</h2>
+      <form>
+        <fieldset>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required>
+        </fieldset>
+        <fieldset>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </fieldset>
+        <fieldset>
+          <label for="flavor">Choose your flavor</label>
+          <select id="flavor" name="flavor" required>
+            <option value="">Select...</option>
+            <option value="choc-chip">Classic Chocolate Chip</option>
+            <option value="double-fudge">Double Fudge</option>
+            <option value="oatmeal-raisin">Oatmeal Raisin</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <label for="quantity">Quantity</label>
+          <input type="number" id="quantity" name="quantity" min="1" max="100" required>
+        </fieldset>
+        <button type="submit">Order Cookies</button>
+      </form>
+    </section>
+    <section id="faq" aria-label="FAQ">
+      <h2>Frequently Asked Questions</h2>
+      <input type="checkbox" id="faq1">
+      <label for="faq1" tabindex="0" class="faq-question">How can I order?</label>
+      <div class="faq-answer">
+        <p>Fill out the order form above and we'll contact you to confirm and arrange delivery.</p>
+      </div>
+      <input type="checkbox" id="faq2">
+      <label for="faq2" tabindex="0" class="faq-question">Do you deliver?</label>
+      <div class="faq-answer">
+        <p>Yes, we deliver fresh cookies within the city limits every day.</p>
+      </div>
+      <input type="checkbox" id="faq3">
+      <label for="faq3" tabindex="0" class="faq-question">What flavors are available?</label>
+      <div class="faq-answer">
+        <p>We offer chocolate chip, double fudge, oatmeal raisin and more seasonal options.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2025 Freshly Baked Cookies. All rights reserved.</p>
+  </footer>
+</body>
+</html>

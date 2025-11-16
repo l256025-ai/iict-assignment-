@@ -1,0 +1,250 @@
+/* Variables for theme */
+:root {
+  --primary-color: #28a745;
+  --secondary-color: #2c3e50;
+  --bg-color: #f9f9f9;
+  --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --focus-color: #ff9800;
+}
+
+/* Basic resets */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background: var(--bg-color);
+  color: var(--secondary-color);
+  line-height: 1.6;
+}
+
+/* Grid for main layout */
+body > header,
+body > main,
+body > footer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+}
+
+nav ul {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--secondary-color);
+  font-weight: 600;
+}
+nav a:focus,
+nav a:hover {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 3px;
+}
+
+/* Hero */
+#hero {
+  text-align: center;
+  padding: 2rem 1rem;
+  background-color: var(--primary-color);
+  color: white;
+}
+
+/* Features grid */
+.features-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+.features-grid article {
+  background: white;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 0 10px #ccc;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Form styling */
+form {
+  background: white;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 0 10px #ccc;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+fieldset {
+  border: none;
+  margin-bottom: 1rem;
+  padding: 0;
+}
+
+label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+input[type="text"]:focus,
+input[type="email"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary-color);
+  outline: none;
+  box-shadow: 0 0 4px var(--primary-color);
+}
+
+/* Custom checkbox and radio */
+input[type="checkbox"],
+input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+label > input[type="checkbox"] + span,
+label > input[type="radio"] + span {
+  position: relative;
+  padding-left: 26px;
+  cursor: pointer;
+}
+label > input[type="checkbox"] + span::before,
+label > input[type="radio"] + span::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--primary-color);
+  border-radius: 4px;
+  background: white;
+}
+
+label > input[type="radio"] + span::before {
+  border-radius: 50%;
+}
+input[type="checkbox"]:checked + span::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  width: 6px;
+  height: 12px;
+  border: solid var(--primary-color);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+input[type="radio"]:checked + span::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  width: 8px;
+  height: 8px;
+  background: var(--primary-color);
+  border-radius: 50%;
+}
+
+/* Submit button */
+button[type="submit"] {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+button[type="submit"]:hover,
+button[type="submit"]:focus {
+  background-color: #1e7e34;
+  outline: none;
+}
+
+/* CSS Accordion (faq) */
+.faq-question {
+  display: block;
+  background: var(--primary-color);
+  color: white;
+  padding: 1rem;
+  cursor: pointer;
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+}
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  background: white;
+  padding: 0 1rem;
+  transition: max-height 0.3s ease;
+  border-radius: 0 0 6px 6px;
+}
+input[type="checkbox"]:checked + label + .faq-answer {
+  max-height: 200px;
+  padding: 1rem;
+}
+
+/* Responsive breakpoints */
+
+/* Tablet: 601px to 1024px */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop: 1025px and up */
+@media (min-width: 1025px) {
+  .features-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  body > header {
+    padding: 1rem 3rem;
+  }
+}
+
+/* Keyboard focus styles */
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus,
+label[tabindex="0"]:focus {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 3px;
+}
+
+/* Make label tabbable for accordion using tabindex=0 */
+.faq-question:focus {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 3px;
+  background: #ffb74d;
+}
